@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Your Name | Bridal Makeup Artist</title>
+  <title>Aparna Sinha | Bridal Makeup Artist</title>
   <meta name="description" content="Lakmé certified bridal makeup artist offering makeup, haircuts, hairstyles and saree draping.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,14 +12,20 @@
 </head>
 <body>
   <header class="site-header">
-    <a class="brand" href="#top">Your Name</a>
-    <nav>
-      <a href="#makeup">Makeup</a>
-      <a href="#haircut">Haircut</a>
-      <a href="#hairstyle">Hairstyle</a>
-      <a href="#saree-draping">Saree Draping</a>
+    <a class="brand" href="#top">Aparna Sinha</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation" aria-label="Open menu">&#9776;</button>
+    <nav id="site-navigation">
+      <div class="dropdown">
+        <button class="dropdown-toggle" type="button" aria-expanded="false" aria-haspopup="true">Services &#9662;</button>
+        <ul class="dropdown-menu">
+          <li><a href="#makeup">Makeup</a></li>
+          <li><a href="#haircut">Haircut</a></li>
+          <li><a href="#hairstyle">Hairstyle</a></li>
+          <li><a href="#saree-draping">Saree Draping</a></li>
+        </ul>
+      </div>
       <a href="#about">About</a>
-      <a href="#services">Services</a>
+      <a href="#services">Pricing</a>
       <a href="#contact">Contact</a>
     </nav>
   </header>
@@ -145,7 +151,7 @@
   </main>
 
   <footer class="site-footer">
-    <p>&copy; <span id="current-year"></span> Your Name. All rights reserved.</p>
+    <p>&copy; <span id="current-year"></span> Aparna Sinha. All rights reserved.</p>
   </footer>
 
   <script src="script.js"></script>

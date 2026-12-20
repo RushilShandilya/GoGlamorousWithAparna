@@ -112,3 +112,52 @@ section h2 { text-align: center; font-size: 2.4rem; margin-bottom: 1.5rem; }
 .contact-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-top: 1.5rem; }
 .button-outline { background: transparent; color: var(--color-accent); border: 2px solid var(--color-accent); }
 .button-outline:hover { background: var(--color-accent); color: var(--color-button-text); }
+
+.menu-toggle, .dropdown-toggle {
+  font: inherit;
+  background: none;
+  border: 0;
+  color: var(--color-text);
+  cursor: pointer;
+}
+.menu-toggle { display: none; font-size: 1.6rem; line-height: 1; padding: 0.25rem 0.5rem; }
+.dropdown { position: relative; }
+.dropdown-toggle { font-size: 0.85rem; padding: 0; }
+.dropdown-toggle:hover { color: var(--color-accent); }
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: -1rem;
+  min-width: 190px;
+  padding: 0.5rem 0;
+  list-style: none;
+  background: var(--color-background);
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(59, 42, 40, 0.15);
+}
+.dropdown:hover .dropdown-menu,
+.dropdown:focus-within .dropdown-menu,
+.dropdown.open .dropdown-menu { display: block; }
+.dropdown-menu a { display: block; padding: 0.55rem 1.25rem; }
+.dropdown-menu a:hover { background: var(--color-surface); }
+
+@media (max-width: 760px) {
+  .site-header { padding: 0.75rem 1.25rem; }
+  .menu-toggle { display: block; }
+  .site-header nav { display: none; flex-direction: column; width: 100%; gap: 0; padding-top: 0.5rem; }
+  .site-header nav.open { display: flex; }
+  .site-header nav > a, .dropdown-toggle { display: block; width: 100%; text-align: left; padding: 0.85rem 0; border-top: 1px solid var(--color-surface); font-size: 1rem; }
+  .dropdown-menu { position: static; box-shadow: none; padding: 0 0 0.5rem 1rem; background: transparent; }
+  .dropdown:hover .dropdown-menu, .dropdown:focus-within .dropdown-menu { display: none; }
+  .dropdown.open .dropdown-menu { display: block; }
+  .hero { padding: 4rem 1.25rem; }
+  section h2 { font-size: 2rem; }
+  .about, .services, .contact { padding: 3rem 1.25rem; }
+  .contact-buttons .button { width: 100%; text-align: center; }
+}
+.site-header nav { align-items: center; }
+.dropdown-toggle { line-height: inherit; }
+@media (max-width: 760px) {
+  .site-header nav { align-items: stretch; }
+}
