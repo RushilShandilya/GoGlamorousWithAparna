@@ -1,0 +1,114 @@
+:root {
+  --color-background: #fffaf7;
+  --color-surface: #f8ebe7;
+  --color-text: #3b2a28;
+  --color-accent: #b5656b;
+  --color-accent-dark: #8e474d;
+  --color-header-background: rgba(255, 250, 247, 0.95);
+  --color-button-text: #ffffff;
+  --tile-width: 260px;
+  --tile-gap: 1rem;
+  --scroll-duration: 40s;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: "Montserrat", sans-serif;
+  color: var(--color-text);
+  background: var(--color-background);
+  line-height: 1.7;
+}
+
+h1, h2, h3, .brand { font-family: "Cormorant Garamond", serif; font-weight: 600; }
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+  padding: 1rem 2rem;
+  background: var(--color-header-background);
+  backdrop-filter: blur(6px);
+}
+.brand { font-size: 1.6rem; color: var(--color-accent-dark); text-decoration: none; }
+.site-header nav { display: flex; flex-wrap: wrap; gap: 1.25rem; }
+.site-header nav a { color: var(--color-text); text-decoration: none; font-size: 0.85rem; }
+.site-header nav a:hover { color: var(--color-accent); }
+
+.hero {
+  text-align: center;
+  padding: 6rem 1.5rem;
+  background: linear-gradient(180deg, var(--color-surface), var(--color-background));
+}
+.eyebrow { text-transform: uppercase; letter-spacing: 0.2em; font-size: 0.8rem; color: var(--color-accent); }
+.hero h1 { font-size: clamp(2.2rem, 6vw, 4rem); max-width: 18ch; margin: 1rem auto 2rem; line-height: 1.15; }
+.button {
+  display: inline-block;
+  padding: 0.8rem 2rem;
+  background: var(--color-accent);
+  color: var(--color-button-text);
+  text-decoration: none;
+  border-radius: 999px;
+}
+.button:hover { background: var(--color-accent-dark); }
+
+section h2 { text-align: center; font-size: 2.4rem; margin-bottom: 1.5rem; }
+.gallery-section { padding: 3rem 0; }
+
+.marquee { overflow: hidden; }
+.marquee-track {
+  display: flex;
+  gap: var(--tile-gap);
+  width: max-content;
+  animation: scroll-left var(--scroll-duration) linear infinite;
+}
+.marquee-reverse .marquee-track { animation-direction: reverse; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+.marquee-track img {
+  width: var(--tile-width);
+  height: 340px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+/* Moves exactly one original set of tiles, so the cloned set lines up for a seamless loop. */
+@keyframes scroll-left {
+  to { transform: translateX(calc(-50% - var(--tile-gap) / 2)); }
+}
+
+.about, .services, .contact { padding: 4rem 1.5rem; max-width: 1100px; margin: 0 auto; }
+.about-content { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center; }
+.about-text p + p { margin-top: 1rem; }
+.certification { color: var(--color-accent-dark); }
+.about-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.about-photos img { width: 100%; height: 280px; object-fit: cover; border-radius: 12px; }
+.about-photos figcaption { text-align: center; font-size: 0.85rem; margin-top: 0.4rem; }
+
+.service-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; }
+.service-cards article { background: var(--color-surface); padding: 2rem; border-radius: 12px; text-align: center; }
+.service-cards h3 { font-size: 1.7rem; }
+.price { color: var(--color-accent-dark); font-weight: 500; margin: 0.5rem 0 1rem; }
+
+.contact { text-align: center; }
+.site-footer { text-align: center; padding: 2rem; font-size: 0.8rem; background: var(--color-surface); }
+
+@media (max-width: 760px) {
+  :root { --tile-width: 200px; }
+  .about-content { grid-template-columns: 1fr; }
+  .marquee-track img { height: 270px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee { overflow-x: auto; }
+  .marquee-track { animation: none; }
+}
+
+.contact-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-top: 1.5rem; }
+.button-outline { background: transparent; color: var(--color-accent); border: 2px solid var(--color-accent); }
+.button-outline:hover { background: var(--color-accent); color: var(--color-button-text); }
